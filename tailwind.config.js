@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./src/**/*.{html,js}", 'index.html', "index.php", "get.php"],
+  content: ["./src/**/*.{html,js}", 'index.html', "index.php", "get.php", "./template/*.php"],
   theme: {
     screens: {
       'sm': '576px',
@@ -14,8 +14,8 @@ module.exports = {
     },
     extend: {
       colors: {
-        'primary': '#fecb0f',
-        'primary-hover': '#e3542d',
+        'primary': '#012972',
+        'primary-hover': '#144296',
       }
     },
   },

@@ -1,290 +1,7 @@
 <?php
 
-$domain = 'http://localhost/cvglobaltravelindo.web.id/';
-$domain = 'https://cvglobaltravelindo.web.id/';
-$brand = 'Zakaria Travel Cianjur';
-$logoShared = 'src/img/harga-travel.jpg';
-$logo = 'src/img/logo.avif';
-$logoPanjang = 'src/img/logo.avif';
-$bg_hero = 'src/img/background-hero-section.avif';
-$title = $brand . " - Jasa Travel No 1";
-$desc = $brand . " melayani perjalanan travel dari Cianjur ke seluruh wilayah Jabodetabek, Bandara Soekarno-Hatta, Bandung, Semarang, Surabaya, hingga Bali dengan layanan yang nyaman dan terpercaya.";
-$telp = '0838-9222-6762';
-// $telp2 = '0857-9190-4615';
-$alamat = 'Perum Arwinda Asri, Kec. Karangtengah, Kab. Cianjur, Jawa Barat';
+require_once __DIR__ . '/template/helper.php';
 
-$iframe = 'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3961.7020244635473!2d107.1220278!3d-6.806055599999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNsKwNDgnMjEuOCJTIDEwN8KwMDcnMTkuMyJF!5e0!3m2!1sid!2sid!4v1789303685859!5m2!1sid!2sid';
-
-function res_telp(string $telp)
-{
-  $telp = str_replace('-', '', $telp);
-  $telp = preg_replace('/^0/', '62', $telp, 1);
-  return $telp;
-}
-$res_telp = res_telp($telp);
-$res_telp2 = isset($telp2) ? res_telp($telp2) : null;
-$link_telp = 'tel:' . $res_telp;
-$link_telp2 = isset($telp2) ? 'tel:' . $res_telp : null;
-$link_whatsapp = 'https://wa.me/' . res_telp($telp) .
-  '?text=' . urlencode('Halo admin ' . $domain);
-
-$link_whatsapp2 = isset($telp2)
-  ? 'https://wa.me/' . res_telp($telp2) .
-  '?text=' . urlencode('Halo admin ' . $domain)
-  : null;
-
-$menu = [
-  [
-    'Home',
-    '#',
-  ],
-  [
-    'Rute Travel',
-    '#rute-travel',
-  ],
-  [
-    'Galeri',
-    '#galeri',
-  ],
-  [
-    'Kontak',
-    '#kontak',
-  ],
-];
-
-
-
-$rute = [
-
-  [
-    'tujuan' => 'Jabodetabek',
-    'rute' => [
-      ['Travel Cianjur Jakarta', 0],
-      ['Travel Cianjur Bogor', 0],
-      ['Travel Cianjur Depok', 0],
-      ['Travel Cianjur Tangerang', 0],
-      ['Travel Cianjur Bekasi', 0],
-      ['Travel Cianjur Bandara Soetta', 0],
-    ],
-  ],
-
-  [
-    'tujuan' => 'Banten',
-    'rute' => [
-      ['Travel Cianjur Banten', 0],
-      ['Travel Cianjur Cilegon', 0],
-      ['Travel Cianjur Serang', 0],
-      ['Travel Cianjur Tangerang', 0],
-      ['Travel Cianjur Tangsel', 0],
-      ['Travel Cianjur Dan lain-lain', 0],
-    ],
-  ],
-
-  [
-    'tujuan' => 'Jawa Barat',
-    'rute' => [
-      ['Travel Cianjur Karawang', 0],
-      ['Travel Cianjur Indramayu', 0],
-      ['Travel Cianjur Cirebon', 0],
-      ['Travel Cianjur Bandung', 0],
-      ['Travel Cianjur Kuningan', 0],
-      ['Travel Cianjur Dan lain-lain', 0],
-    ],
-  ],
-
-  [
-    'tujuan' => 'Jawa Tengah',
-    'rute' => [
-      ['Travel Cianjur Tegal', 0],
-      ['Travel Cianjur Semarang', 0],
-      ['Travel Cianjur Solo', 0],
-      ['Travel Cianjur Jepara', 0],
-      ['Travel Cianjur Pari', 0],
-      ['Travel Cianjur Dan lain-lain', 0],
-    ],
-  ],
-
-  [
-    'tujuan' => 'Yogya',
-    'rute' => [
-      ['Travel Cianjur Jogja', 0],
-      ['Travel Cianjur Sleman', 0],
-      ['Travel Cianjur Bantul', 0],
-      ['Travel Cianjur Gunungkidul', 0],
-      ['Travel Cianjur Kulon Praga', 0],
-      ['Travel Cianjur Dan lain-lain', 0],
-    ],
-  ],
-
-  [
-    'tujuan' => 'Jawa Timur',
-    'rute' => [
-      ['Travel Cianjur Tuban', 0],
-      ['Travel Cianjur Surabaya', 0],
-      ['Travel Cianjur Sidoarjo', 0],
-      ['Travel Cianjur Kediri', 0],
-      ['Travel Cianjur Banyuwangi', 0],
-      ['Travel Cianjur Dan lain-lain', 0],
-    ],
-  ],
-
-  [
-    'tujuan' => 'Bali',
-    'rute' => [
-      ['Travel Cianjur Denpasar', 0],
-      ['Travel Cianjur Jembrana', 0],
-      ['Travel Cianjur Tabanan', 0],
-      ['Travel Cianjur Badung', 0],
-      ['Travel Cianjur Gianyar', 0],
-      ['Travel Cianjur Dan lain-lain', 0],
-    ],
-  ],
-
-
-
-
-];
-
-$kota = [
-  [
-    'cianjur',
-    'cianjur.jpg',
-  ],
-  [
-    'jakarta',
-    'jakarta.jpg',
-  ],
-  [
-    'bogor',
-    'bogor.jpg',
-  ],
-  [
-    'depok',
-    'depok.jpg',
-  ],
-  [
-    'semarang',
-    'semarang.jpg',
-  ],
-  [
-    'jogja',
-    'jogja.jpg',
-  ],
-  [
-    'surabaya',
-    'surabaya.jpg',
-  ],
-  [
-    'bali',
-    'bali.jpg',
-  ],
-];
-
-$galeri = [
-  'default/1.jpg',
-  'default/2.jpg',
-  'default/3.jpg',
-  'default/4.jpg',
-  'default/5.jpg',
-  'default/6.jpg',
-];
-
-// $harga = [
-//   '3.jpeg',
-//   '1.jpeg',
-//   '2.jpeg',
-// ];
-
-
-$keunggulan = [
-  [
-    '🚗',
-    'Travel Cianjur ke Seluruh Pulau Jawa',
-    $brand . ' melayani perjalanan dari Cianjur ke berbagai kota di Pulau Jawa dan sebaliknya. Mulai dari Jabodetabek, Bandung, Jawa Tengah, hingga Jawa Timur, kami siap menjadi pilihan perjalanan antar kota Anda.'
-  ],
-
-  [
-    '👨‍✈️',
-    'Driver Berpengalaman & Siap Melayani',
-    'Perjalanan jarak dekat maupun jauh didukung oleh pengemudi berpengalaman yang memahami rute perjalanan antar kota. Kami mengutamakan keselamatan, kenyamanan, dan kelancaran perjalanan Anda.'
-  ],
-
-  [
-    '🏠',
-    'Layanan Antar Jemput Door to Door',
-    'Nikmati kemudahan layanan ' . $brand . ' dengan antar jemput dari alamat penjemputan hingga alamat tujuan sesuai area layanan. Tidak perlu repot datang ke terminal, sehingga perjalanan dari Cianjur ke berbagai kota di Pulau Jawa menjadi lebih praktis.'
-  ],
-
-  [
-    '🛣️',
-    'Layanan Pulang Pergi Antar Kota',
-    'Melayani perjalanan dari Cianjur menuju berbagai kota di Pulau Jawa maupun dari berbagai kota di Pulau Jawa menuju Cianjur. Cocok untuk kebutuhan perjalanan keluarga, pekerjaan, liburan, maupun kunjungan ke luar kota.'
-  ],
-];
-
-$testimonial = [
-  [
-    "Saya merasa terbantu dengan layanan $brand untuk perjalanan dari Cianjur ke Bogor. Proses pemesanan tidak ribet, informasi perjalanan mudah dipahami, dan layanan antar jemput membuat perjalanan lebih praktis. Cocok untuk kebutuhan bepergian tanpa harus repot mencari kendaraan lanjutan.",
-    "Fajar Ramadhan",
-    "Wiraswasta"
-  ],
-  [
-    "Perjalanan dari Bandung menuju Cianjur terasa lebih praktis menggunakan travel. Saya bisa memesan terlebih dahulu melalui WhatsApp dan mendapatkan informasi keberangkatan dengan jelas. Layanan ini sangat membantu untuk perjalanan pulang pergi.",
-    "Nadia Putri",
-    "Guru"
-  ],
-  [
-    "Saya menggunakan layanan $brand untuk perjalanan kerja dari Cianjur ke Semarang. Pemesanan mudah dan perjalanan terasa lebih nyaman untuk jarak jauh. Pilihan travel seperti ini memudahkan saya mengatur perjalanan tanpa harus berganti kendaraan beberapa kali.",
-    "Rizky Firmansyah",
-    "Staf Administrasi"
-  ],
-  [
-    "Saat perlu bepergian dari Jakarta ke Cianjur, layanan travel door to door menjadi pilihan yang praktis. Komunikasi dengan admin cukup mudah dan perjalanan terasa lebih sederhana dibandingkan harus menggunakan beberapa transportasi umum.",
-    "Dewi Anggraini",
-    "Perawat"
-  ],
-  [
-    "Saya mencari transportasi dari Cianjur ke Yogyakarta dan memilih layanan $brand karena lebih praktis untuk perjalanan antarkota. Informasi pemesanan disampaikan dengan jelas dan layanan ini bisa menjadi alternatif untuk perjalanan jarak jauh di Pulau Jawa.",
-    "Agus Setiawan",
-    "Teknisi"
-  ],
-];
-
-
-
-$faq = [
-  [
-    "question" => "Rute travel mana saja yang dilayani?",
-    "answer" => "$brand melayani perjalanan dari Cianjur ke berbagai kota di Pulau Jawa dan sebaliknya. Tujuan perjalanan mencakup wilayah Jabodetabek, Bandung, Jawa Tengah, Yogyakarta, hingga Jawa Timur. Silakan hubungi admin untuk memastikan ketersediaan rute sesuai tujuan Anda."
-  ],
-  [
-    "question" => "Bagaimana cara memesan travel?",
-    "answer" => "Pemesanan travel $brand dapat dilakukan dengan menghubungi admin melalui WhatsApp $telp atau telepon. Sampaikan nama penumpang, tanggal keberangkatan, lokasi penjemputan, kota tujuan, dan jumlah penumpang agar admin dapat membantu proses pemesanan."
-  ],
-  [
-    "question" => "Apakah tersedia layanan antar jemput door to door?",
-    "answer" => "$brand menyediakan layanan antar jemput door to door sesuai area layanan yang tersedia. Penjemputan dilakukan di alamat yang telah disepakati dan pengantaran menuju alamat tujuan dapat dikonfirmasi saat pemesanan."
-  ],
-  [
-    "question" => "Apakah melayani perjalanan dari luar Cianjur menuju Cianjur?",
-    "answer" => "Ya, $brand melayani perjalanan dari berbagai kota di Pulau Jawa menuju Cianjur maupun dari Cianjur menuju kota tujuan. Silakan informasikan lokasi keberangkatan dan tujuan kepada admin untuk memastikan ketersediaan layanan."
-  ],
-  [
-    "question" => "Bagaimana cara mengetahui tarif travel?",
-    "answer" => "Tarif travel $brand menyesuaikan kota asal, tujuan perjalanan, lokasi penjemputan, dan layanan yang dipilih. Untuk mendapatkan informasi harga terbaru, silakan hubungi admin melalui WhatsApp $telp sebelum melakukan pemesanan."
-  ],
-  [
-    "question" => "Bagaimana cara mengetahui jadwal keberangkatan?",
-    "answer" => "Jadwal keberangkatan $brand menyesuaikan rute dan ketersediaan perjalanan. Hubungi admin untuk memperoleh informasi jadwal, ketersediaan kursi, estimasi perjalanan, serta konfirmasi pemesanan sebelum tanggal keberangkatan."
-  ],
-];
-
-
-
-function rupiah(int $harga)
-{
-  return "Rp " . number_format($harga, 0, ',', '.');
-}
 ?>
 
 <!DOCTYPE html>
@@ -294,24 +11,8 @@ function rupiah(int $harga)
 
 <head>
 
-  <!-- Google Tag Manager -->
-  <script>
-    (function(w, d, s, l, i) {
-      w[l] = w[l] || [];
-      w[l].push({
-        'gtm.start': new Date().getTime(),
-        event: 'gtm.js'
-      });
-      var f = d.getElementsByTagName(s)[0],
-        j = d.createElement(s),
-        dl = l != 'dataLayer' ? '&l=' + l : '';
-      j.async = true;
-      j.src =
-        'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-      f.parentNode.insertBefore(j, f);
-    })(window, document, 'script', 'dataLayer', 'GTM-K6ZXNV8X');
-  </script>
-  <!-- End Google Tag Manager -->
+  <?= $gtag ?? '' ?>
+
 
 
   <link rel="preload" href="<?= $domain . $bg_hero ?>" as="image" fetchpriority="high">
@@ -356,126 +57,8 @@ function rupiah(int $harga)
 
 <body class="font-poppins text-slate-700 overflow-x-hidden">
 
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K6ZXNV8X"
-      height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
+  <?= require_once __DIR__ . '/template/header.php'; ?>
 
-  <header class="">
-    <div class="container !py-4">
-      <div class="flex justify-between">
-        <div class="grid place-items-center">
-          <a href="<?= $domain ?>">
-            <img
-              src="<?= $domain . $logoPanjang ?>"
-              class="w-16 rounded m-auto"
-              alt="logo" />
-          </a>
-        </div>
-        <div class="flex items-center">
-          <nav>
-            <button
-              title="open nav"
-              id="openNav"
-              class="my-gradient hover:!bg-none hover:!bg-primary-hover p-1 rounded md:hidden">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke-width="1.5"
-                stroke="currentColor"
-                class="size-8 stroke-slate-100 hover:stroke-slate-200">
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-              </svg>
-            </button>
-
-            <!-- laptop -->
-            <ul
-              class="hidden md:flex flex-col md:flex-row gap-8 lg:gap-11 [&_li]:flex [&_li]:items-center [&_li_a]:font-medium [&_li_a]:text-slate-700 hover:[&_li_a]:text-primary-hover hover:[&_li]:scale-110 hover:[&_li]:transition-all">
-              <?php if (count($menu) > 0) : ?>
-                <?php foreach ($menu as $item) : ?>
-                  <li><a href="<?= $item[1] ?>"><?= $item[0] ?></a></li>
-                <?php endforeach; ?>
-              <?php endif; ?>
-              <a
-                href="<?= $link_whatsapp ?>"
-                target="_blank"
-                class="flex gap-2 px-5 py-2 my-gradient hover:!bg-none hover:!bg-primary-hover text-slate-200 rounded-lg w-min">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke-width="1.5"
-                  stroke="currentColor"
-                  class="size-6">
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z" />
-                </svg>
-                Pesan
-              </a>
-            </ul>
-            <!-- laptop -->
-
-            <!-- mobile -->
-            <ul
-              class="fixed h-screen inset-0 py-20 px-5 z-20 bg-slate-950/90 md:hidden !hidden"
-              id="popupNav">
-              <div
-                class="bg-white h-full rounded flex p-5 flex-col md:flex-row gap-5 [&_li]:flex [&_li]:items-center [&_li_a]:font-medium [&_li_a]:text-slate-700 hover:[&_li_a]:text-primary-hover hover:[&_li]:transition-all hover:[&_li_a]:scale-110 relative">
-                <button
-                  title="close nav"
-                  id="closeNav"
-                  class="absolute right-5 top-5 my-gradient hover:!bg-none hover:!bg-primary-hover p-1 rounded md:hidden">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke-width="1.5"
-                    stroke="currentColor"
-                    class="size-6 stroke-slate-100 hover:stroke-slate-200">
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M6 18 18 6M6 6l12 12" />
-                  </svg>
-                </button>
-
-                <?php if (count($menu) > 0) : ?>
-                  <?php foreach ($menu as $item) : ?>
-                    <li><a href="<?= $item[1] ?>"><?= $item[0] ?></a></li>
-                  <?php endforeach; ?>
-                <?php endif; ?>
-                <a
-                  href="<?= $link_whatsapp ?>"
-                  target="_blank"
-                  class="flex gap-2 px-5 py-2 my-gradient hover:!bg-none hover:!bg-primary-hover text-slate-200 rounded-lg w-min">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke-width="1.5"
-                    stroke="currentColor"
-                    class="size-6">
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z" />
-                  </svg>
-                  Pesan
-                </a>
-              </div>
-            </ul>
-            <!-- mobile -->
-          </nav>
-        </div>
-      </div>
-    </div>
-  </header>
 
   <main class="overflow-x-hidden">
 
@@ -771,64 +354,51 @@ function rupiah(int $harga)
 
 
 
+
     <!-- Rute Travel -->
     <section class="container my-20 mt-10" id="rute-travel">
-      <div class="">
+      <div>
         <div class="text-center inner-container">
-          <h2 class="line-h2">Daftar Rute dan Harga Travel</h2>
+          <h2 class="line-h2">Daftar Rute Travel</h2>
           <p class="desc">
             <?= $desc; ?>
           </p>
         </div>
-        <div
-          class="grid grid-cols-12 gap-x-6 gap-y-8 [&>div]:col-span-12 [&>div]:sm:col-span-6 [&>div]:md:col-span-4 [&>div]:rounded-xl [&>div]:border-b-8 [&>div]:border-primary [&>div]:shadow-xl [&>div]:overflow-hidden [&>div]:bg-white [&>div]:relative [&>div>a]:absolute [&>div>a]:inset-0 [&_img]:border-b [&>div_div]:p-4 [&>div_div]:md:px-5 [&>div_div]:lg:px-6 [&_h3]:line-clamp-3 [&_h3]:text-[15px] [&_h3]:font-semibold [&_h3]:text-slate-700 [&_h3]:z-10 [&_h3]:relative [&_h3]:cursor-pointer">
-          <?php if (count($rute) > 0) : ?>
-            <?php foreach ($rute as $item) : ?>
 
-              <div class="rute">
-                <img
-                  src="<?= $domain ?>src/img/rute.avif"
-                  width="100%"
-                  height="100%"
-                  loading="lazy"
-                  alt="travel Cianjur - <?= $item['tujuan'] ?>"
-                  class="brightness-75" />
-                <div class="">
-                  <h3 class="!line-clamp-1 block whitespace-nowrap !z-1">
-                    Cianjur - <?= $item['tujuan'] ?>
-                  </h3>
-                  <p class="text-[15px] opacity-80 my-2 !line-clamp-3">
-                    Rekomendasi travel dari Cianjur ke <?= $item['tujuan'] ?> pp:
-                  </p>
-                  <ul class="text-[15px] opacity-80 !list-disc ml-5">
-                    <?php foreach ($item['rute'] as $r) : ?>
-                      <li class="mb-1">
-                        <b class="!line-clamp-1 inline-block text-pr"><?= $r[0] ?></b>
-                        <!-- <i class="harga-travel"><?= rupiah($r[1]) ?> / kursi</i> -->
-                      </li>
-                    <?php endforeach; ?>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8 ">
+          <?php foreach ($rute as $item) : ?>
+            <li class="rounded-xl border border-slate-200 border-b-4 border-primary shadow-md bg-white p-5 hover:shadow-xl transition-shadow">
 
-                  </ul>
-                  <a target="_blank" title="Booking tiket travel Cianjur - <?= $item['tujuan'] ?> via whatsapp" href="<?= $link_whatsapp ?>" class="my-gradient hover:!bg-none hover:!bg-primary-hover text-slate-100 block text-center text-sm mt-3 rounded p-2 relative">Booking Tiket</a>
-                </div>
-              </div>
-            <?php endforeach; ?>
-          <?php endif; ?>
-        </div>
-        <div class="text-center mt-6">
-          <!-- <button id="loadMoreBtn"
-            class="bg-primary text-white px-6 py-2 rounded hover:!bg-primary-hover">
-            Muat Rute
-          </button> -->
-        </div>
+              <a class="flex items-center gap-4" href="<?= $domain ?>rute/<?= slugify($item) ?>" title="<?= $item ?>">
 
+                <h3 class="font-semibold text-base text-slate-700">
+                  <?= $item ?>
+                </h3>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3" />
+                </svg>
+
+              </a>
+
+              <a
+                target="_blank"
+                title="Booking <?= $item ?> via WhatsApp"
+                href="<?= $link_whatsapp ?>"
+                class="my-gradient hover:!bg-none hover:!bg-primary-hover text-white block text-center text-sm mt-4 rounded-lg p-2">
+                Booking Tiket
+              </a>
+
+            </li>
+          <?php endforeach; ?>
+        </ul>
       </div>
     </section>
     <!-- Rute Travel -->
 
 
+
     <!-- Kota Populer -->
-    <section class=" mt-20 bg-blue-50">
+    <section id="destinasi-travel" class=" mt-20 bg-blue-50">
       <div class="container ">
         <div class="py-20">
           <div class="text-center inner-container">
@@ -846,9 +416,9 @@ function rupiah(int $harga)
                     src="<?= $domain . 'src/img/place/' . $item[1] ?>"
                     class="group-hover:scale-125"
                     loading="lazy"
-                    alt="<?= $item[0] ?>" />
+                    alt="Jasa Travel <?= $item[0] ?>" />
                   <div class="">
-                    <h3><?= $item[0] ?></h3>
+                    <h3>Jasa Travel <?= $item[0] ?></h3>
                     <a
                       href="<?= $link_whatsapp ?>"
                       target="_blank" class="my-gradient hover:!bg-none hover:!bg-primary-hover">
@@ -869,8 +439,8 @@ function rupiah(int $harga)
       <div class="container">
         <div class="grid grid-cols-1 md:!grid-cols-2 gap-8">
           <div class="col-span-full md:!col-span-1  ">
-            <div class="w-full md:max-w-[400px]">
-              <img loading="lazy" src="<?= $domain . $logo ?>" class="w-full rounded-lg aspect-square bg-yellow-100" alt="tentang <?= $title ?>">
+            <div class="w-full md:max-w-[600px]">
+              <img loading="lazy" src="<?= $domain . ($baner ?? $logo) ?>" class="w-full rounded-lg <?php $baner ? '' : 'aspect-square' ?> h-auto! bg-yellow-100" alt="tentang <?= $title ?>">
             </div>
           </div>
           <div class="col-span-full md:!col-span-1">
@@ -925,8 +495,7 @@ function rupiah(int $harga)
 
 
     <!-- Galeri -->
-    <section class="bg-blue-50 py-20"
-      id="galeri">
+    <section class="bg-blue-50 py-20" id="galeri">
       <div class="container">
         <div class="">
           <div class="text-center inner-container">
@@ -964,8 +533,7 @@ function rupiah(int $harga)
     <!-- Galeri -->
 
     <!-- Keunggulan -->
-    <section class="bg-gradient-to-tr from-primary to-primary-hover mb-20 py-20"
-      id="keunggulan">
+    <section class="bg-gradient-to-tr from-primary to-primary-hover mb-20 py-20" id="keunggulan">
       <div class="container">
         <div class="">
           <div class="text-center inner-container">
@@ -1003,7 +571,7 @@ function rupiah(int $harga)
     <!-- Galeri -->
 
     <!-- Testimoni -->
-    <section class="container my-20">
+    <section class="container my-20" id="testimoni">
       <div class="">
         <div class="text-center inner-container">
           <h2 class="line-h2">Testimoni Pelanggan</h2>
@@ -1013,7 +581,7 @@ function rupiah(int $harga)
           </p>
         </div>
         <div
-          class="[&>div]:h-full [&>div]:px-10 [&>div]:pb-10 containerSwipper [&_.itemSlider]:shadow-2xl [&_.itemSlider]:p-5 [&_.itemSlider]:border [&_.itemSlider]:rounded-xl [&_.itemSlider]:col-span-full [&_.itemSlider]:sm:col-span-6 [&_.itemSlider]:lg:col-span-4 first:[&_.itemSlider>div]:flex [&>img]:first:[&_.itemSlider>div]:w-4 [&_.testimoni]:text-slate-500 [&_.testimoni]:text-[15px] [&_.testimoni]:my-5 [&_.testimoni]:testimoni-text [&_.user-testimoni]:flex [&_.user-testimoni]:gap-x-4 [&_.user-testimoni_img]:w-10 [&_.user-testimoni_img]:border [&_.user-testimoni_img]:rounded-3xl [&_.user-testimoni_img]:p-1 [&_.user-testimoni_img]:bg-primary [&_.user-testimoni_img]:from-primary-hover [&_.user-testimoni_img]:to-primary [&_.user-testimoni_div]:flex [&_.user-testimoni_div]:flex-col [&_.user-testimoni_div]:justify-center first:[&_.user-testimoni_div_p]:font-semibold first:[&_.user-testimoni_div_p]:text-sm last:[&_.user-testimoni_div_p]:text-slate-500 last:[&_.user-testimoni_div_p]:text-xs">
+          class="[&>div]:h-full [&>div]:px-10 [&>div]:pb-10 containerSwipper [&_.itemSlider]:shadow-2xl [&_.itemSlider]:p-5 [&_.itemSlider]:border [&_.itemSlider]:rounded-xl [&_.itemSlider]:col-span-full [&_.itemSlider]:sm:col-span-6 [&_.itemSlider]:lg:col-span-4 first:[&_.itemSlider>div]:flex [&>img]:first:[&_.itemSlider>div]:w-4 [&_.testimoni]:text-slate-500 [&_.testimoni]:text-[15px] [&_.testimoni]:my-5 [&_.testimoni]:testimoni-text [&_.user-testimoni]:flex [&_.user-testimoni]:gap-x-4 [&_.user-testimoni_img]:w-10 [&_.user-testimoni_img]:border [&_.user-testimoni_img]:rounded-3xl [&_.user-testimoni_img]:p-1 [&_.user-testimoni_img]:bg-primary [&_.user-testimoni_img]:from-primary-hover [&_.user-testimoni_img]:to-primary [&_.user-testimoni_img]:h-max [&_.user-testimoni_div]:flex [&_.user-testimoni_div]:flex-col [&_.user-testimoni_div]:justify-center first:[&_.user-testimoni_div_p]:font-semibold first:[&_.user-testimoni_div_p]:text-base first:[&_.user-testimoni_div_p]:mb-3 last:[&_.user-testimoni_div_p]:text-slate-500 last:[&_.user-testimoni_div_p]:text-base">
           <div class="swiper mySwiper">
             <div class="swiper-wrapper">
               <?php foreach ($testimonial as $item) : ?>
@@ -1090,8 +658,7 @@ function rupiah(int $harga)
     <!-- Tentang Kami -->
 
     <!-- Kontak -->
-    <section class="bg-blue-50 py-20"
-      id="kontak">
+    <section class="bg-blue-50 py-20" id="kontak">
       <div class="container">
         <div class="">
           <div class="text-center inner-container">
@@ -1204,109 +771,10 @@ function rupiah(int $harga)
     <!-- Kontak -->
   </main>
 
-  <footer class="!py-5 container">
-    <a
-      title="whatsapp"
-      href="<?= $link_whatsapp ?>"
-      target="_blank"
-      class="fixed right-5 bottom-5 bg-green-700 hover:bg-green-600 transition-all duration-700 z-[99] rounded-full p-2">
-      <span class="hidden">Whatsapp</span>
-      <svg
-        aria-hidden="true"
-        role="img"
-        height="1em"
-        width="1em"
-        viewBox="0 0 448 512"
-        xmlns="http://www.w3.org/2000/svg"
-        class="size-10">
-        <path
-          class="fill-slate-200"
-          d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"></path>
-      </svg>
-    </a>
-    <?php echo isset($telp2) ?
-      '<a
-        href="' . $link_whatsapp2 . '"
-        target="_blank"
-        class="fixed right-5 !mb-[73px] bottom-5 bg-green-700 hover:bg-green-600 transition-all duration-700 z-[99] rounded-full p-2">
-        <svg
-          aria-hidden="true"
-          role="img"
-          height="1em"
-          width="1em"
-          viewBox="0 0 448 512"
-          xmlns="http://www.w3.org/2000/svg"
-          class="size-10">
-          <path
-            class="fill-slate-200"
-            d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"></path>
-        </svg>
-      </a>'
-      : null ?>
-    <p class="text-center text-sm text-slate-500">
-      &#169; copyright - web dikembangkan oleh
-      <a
-        href="https://dionzebua.com"
-        class="underline text-blue-500"
-        target="_blank">Dion Zebua</a>
-    </p>
-  </footer>
 
-  <script src="<?= $domain ?>src/js/swiper-bundle.min.js" defer></script>
+  <?= require_once __DIR__ . '/template/footer.php'; ?>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
 
-      const swiper = new Swiper(".mySwiper", {
-        slidesPerView: 1,
-        breakpoints: {
-          755: {
-            slidesPerView: 2,
-            spaceBetween: 30,
-          },
-          1100: {
-            slidesPerView: 3,
-          },
-          1400: {
-            slidesPerView: 4,
-          },
-        },
-        loop: true,
-        grabCursor: true,
-        centeblueSlides: true,
-        spaceBetween: 20,
-        freeMode: true,
-        autoplay: {
-          delay: 2500,
-          disableOnInteraction: true,
-        },
-        pagination: {
-          el: ".swiper-pagination",
-          clickable: true,
-        },
-      });
-    })
-  </script>
-
-  <script src="<?= $domain ?>src/js/script.js" defer></script>
-  <script>
-    const bookingForm = document.querySelector('#booking-form')
-
-    bookingForm.addEventListener('submit', (e) => {
-      e.preventDefault()
-
-      const data = {
-        'nama': e.target[0].value,
-        'asal': e.target[1].value,
-        'tujuan': e.target[2].value,
-        'jumlah': e.target[3].value,
-      }
-      console.log(data);
-
-      const text = `Saya ingin memesan travel!%0A%0A*Nama* : ${data.nama}%0A*Asal* : ${data.asal}%0A*Tujuan* : ${data.tujuan}%0A*Jumlah* : ${data.jumlah}%0A%0A${window.location.href}`
-      window.open(`https://wa.me/<?= $res_telp ?>/?text=${text}`, '_blank')
-    })
-  </script>
 </body>
 
 </html>
