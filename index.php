@@ -57,7 +57,7 @@ require_once __DIR__ . '/template/helper.php';
 
 <body class="font-poppins text-slate-700 overflow-x-hidden">
 
-  <?= require_once __DIR__ . '/template/header.php'; ?>
+  <?php require_once __DIR__ . '/template/header.php'; ?>
 
 
   <main class="overflow-x-hidden">
@@ -772,7 +772,7 @@ require_once __DIR__ . '/template/helper.php';
   </main>
 
 
-  <?= require_once __DIR__ . '/template/footer.php'; ?>
+  <?php require_once __DIR__ . '/template/footer.php'; ?>
 
 
 </body>
