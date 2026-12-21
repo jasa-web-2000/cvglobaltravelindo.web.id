@@ -305,7 +305,7 @@ $faq = [
 ];
 
 $gtag = <<<'HTML'
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MX6BHGJR"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5Q2QNNPJ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
